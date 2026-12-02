@@ -1,30 +1,29 @@
-# Emo Album of the Day widget
-
 Build an "Emo Album of the Day" widget.
 
-## Data source
+Data: fetch https://raw.githubusercontent.com/maxxcrawford/top-200-emo-albums/main/albums.json, an array of 200 `{ rank, album, artist, image, link }`. `image` is a hotlinkable 640px cover; `link` deep-links to the album's write-up.
 
-- Fetch https://raw.githubusercontent.com/maxxcrawford/top-200-emo-albums/main/albums.json
-- It is an array of 200 objects: `{ rank, album, artist, image, link }`
-  - `image`: raw GitHub URL to a 640px .webp cover (hotlinkable)
-  - `link`: deep link to the album's write-up on emokidsanonymous.com
+Selection:
+- One album per weekday; Sat/Sun keep Friday's pick.
+- Deterministic, seeded by date (not `Math.random()`), so everyone sees the same album and reloads don't change it.
+- No repeats until all 200 are shown.
 
-## Selection
+History:
+- "Previous day" button steps back one weekday at a time. No "Next day" and no future picks, so tomorrow stays a surprise.
+- Past picks use the same selection function (no storage).
+- Keep the existing algorithm; these live picks must not change:
+  - Tue 2026-12-01: #144 Riot! by Paramore
+  - Wed 2026-12-02: #171 The Rising Tide by Sunny Day Real Estate
+- Earliest day is 2026-12-01; disable "Previous day" there.
+- Show the viewed date (e.g. "Tue, Dec 1") and a "Back to today" button when viewing history.
 
-- Pick one album per weekday (Mon–Fri). Saturday and Sunday keep Friday's pick.
-- The pick must be deterministic: seed by the date, not `Math.random()`, so every user sees the same album on the same day and a reload doesn't change it.
-- Avoid repeating an album until all 200 have been shown.
+Content:
+- Album art with alt "<album> by <artist>"
+- Album, artist, and rank ("#5 of 200")
+- "Read the write-up" link to `link`
+- "Play on Spotify" button: `https://open.spotify.com/search/<encodeURIComponent(artist + " " + album)>` (no Spotify IDs in the data)
 
-## Content
-
-- Album art (use `image`, with alt text "<album> by <artist>")
-- Album name, artist name, and rank ("#5 of 200")
-- A "Read the write-up" link to `link`
-- A "Play on Spotify" button that opens `https://open.spotify.com/search/<encodeURIComponent(artist + " " + album)>` (the data has no Spotify album IDs, so use a search URL)
-
-## Design
-
-- Follow Firefox Acorn design system tokens and components (colors, spacing, typography, buttons). No hardcoded colors.
-- Support light and dark mode with `prefers-color-scheme` / Acorn theme tokens.
-- Accessible: real `<a>`/`<button>` elements, visible focus states, and links that open in a new tab with `rel="noopener"`.
-- Handle fetch failure with a quiet fallback state, not a broken card.
+Design:
+- Firefox Acorn tokens and components; no hardcoded colors.
+- Light and dark mode.
+- Accessible: real buttons/links with labels, visible focus, new-tab links with `rel="noopener"`.
+- Quiet fallback if the fetch fails.
