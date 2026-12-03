@@ -1,6 +1,6 @@
 Build an "Emo Album of the Day" widget.
 
-Data: fetch https://raw.githubusercontent.com/maxxcrawford/top-200-emo-albums/main/albums.json, an array of 200 `{ rank, album, artist, image, link }`. `image` is a hotlinkable 640px cover; `link` deep-links to the album's write-up.
+Data: fetch https://raw.githubusercontent.com/maxxcrawford/top-200-emo-albums/main/albums.json, an array of 200 `{ rank, album, artist, image, link, spotify }`. `image` is a hotlinkable 640px cover; `link` deep-links to the album's write-up; `spotify` is the album URL.
 
 Selection (exact formula, do not change):
 - `n` = weekdays (Mon–Fri) from 2026-12-01 to the date, local time. Dec 1 is n=0. Sat/Sun use Friday's n.
@@ -18,7 +18,7 @@ History:
 Content:
 - Album art with alt "<album> by <artist>"
 - Album, artist, and rank ("#5 of 200"); the rank links to `link` (the write-up)
-- "Play on Spotify" button: `https://open.spotify.com/search/<encodeURIComponent(artist + " " + album)>` (no Spotify IDs in the data)
+- "Play on Spotify" button linking to `spotify`
 
 Design:
 - Firefox Acorn tokens and components; no hardcoded colors.
